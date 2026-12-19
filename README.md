@@ -10,7 +10,7 @@ No internet connection, cloud infrastructure or external hosting is required dur
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 Airport GateZero transforms an ESP32 development board into a portable cybersecurity training environment.
 
@@ -20,7 +20,7 @@ The challenges involve investigating web resources, authentication mechanisms, h
 
 The platform is designed for practical learning, experimentation and independent security analysis.
 
-## ⚡ Main Features
+## Main Features
 
 - **Standalone Wi-Fi Access Point** – locally hosted wireless environment.
 - **Captive Portal** – airport-themed web entry point.
@@ -32,7 +32,7 @@ The platform is designed for practical learning, experimentation and independent
 - **Offline Operation** – no internet connection required.
 - **Open Source** – firmware and supporting files available for inspection.
 
-## 🌐 Fully Offline Architecture
+## Fully Offline Architecture
 
 Airport GateZero is designed to operate independently of external infrastructure.
 
@@ -47,7 +47,7 @@ The platform does not require:
 
 This makes Airport GateZero suitable for portable cybersecurity laboratories, isolated environments and hands-on CTF sessions.
 
-## 🔎 Open-Source Transparency
+## Open-Source Transparency
 
 Security begins with understanding what you run.
 
@@ -68,7 +68,7 @@ Participants are free to choose their approach: inspect the implementation or at
 
 **No blind trust. Inspect the code before running it.**
 
-## 🏁 CTF Challenges
+## CTF Challenges
 
 The platform features an airport-themed challenge environment with interactive missions.
 
@@ -83,7 +83,7 @@ Depending on the challenge, participants may investigate:
 
 The repository will document individual missions and provide separate walkthroughs where appropriate.
 
-## 🧰 Technology Stack
+## Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -94,7 +94,7 @@ The repository will document individual missions and provide separate walkthroug
 | Web interface | HTML, CSS, JavaScript |
 | Filesystem | LittleFS |
 
-## 🧪 Recommended Testing Tools
+## Recommended Testing Tools
 
 Participants can use their preferred tools to investigate the challenges.
 
@@ -106,7 +106,7 @@ Participants can use their preferred tools to investigate the challenges.
 
 These are optional tools used on the participant's computer, not services required by the ESP32.
 
-## 🚀 Getting Started
+## Getting Started
 
 1. Clone or download the repository.
 2. Review the source code and dependencies.
@@ -120,7 +120,7 @@ These are optional tools used on the participant's computer, not services requir
 
 Refer to the documentation for detailed installation and configuration instructions.
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 Airport-GateZero-ESP32-CTF/
@@ -138,7 +138,7 @@ Airport-GateZero-ESP32-CTF/
 └── testing/
 ```
 
-## 🤝 Development
+## Development
 
 Airport GateZero was developed through an iterative human-AI collaboration process.
 
@@ -146,7 +146,7 @@ AI-assisted code generation was used during development, followed by human modif
 
 The repository provides access to the resulting implementation and its supporting resources.
 
-## 🔐 Responsible Use
+## Responsible Use
 
 Airport GateZero is an educational CTF platform intended for controlled laboratory environments.
 
@@ -154,7 +154,7 @@ Only use the platform and associated testing techniques on hardware and networks
 
 Review [SECURITY.md](SECURITY.md) for security reporting information.
 
-## 📜 License
+## License
 
 Released under the MIT License.
 
