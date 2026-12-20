@@ -1,5 +1,11 @@
 # ✈️ Airport GateZero – ESP32 CTF
 
+<p align="center">
+  <img src="images/1_timeline.png"
+       alt="Airport GateZero ESP32 CTF"
+       width="100%">
+</p>
+
 ### Fully Offline | Open Source | Hardware-Based Cybersecurity Challenges
 
 **Airport GateZero** is a standalone Capture The Flag (CTF) platform built on ESP32 hardware, designed to provide hands-on cybersecurity challenges in an airport-themed Wi-Fi environment.
