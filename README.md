@@ -8,6 +8,7 @@ The platform hosts its own wireless network and web interface, allowing particip
 
 No internet connection, cloud infrastructure or external hosting is required during normal operation.
 
+"**your first CTF - the SSID is your password / decode the SSID (base64)**
 ---
 
 ## Project Overview
