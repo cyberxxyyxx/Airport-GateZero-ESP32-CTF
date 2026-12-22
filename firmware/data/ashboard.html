@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>Airport GateZero | Mission Control</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --navy: #10243b;
+      --navy-2: #183650;
+      --cyan: #39c8c4;
+      --ink: #172b3d;
+      --muted: #6b7d8e;
+      --line: #dce5ec;
+      --surface: #fff;
+      --bg: #edf2f6;
+      --green: #16865b;
+      --amber: #bd7a20
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    a {
+      color: inherit
+    }
+
+    .topbar {
+      min-height: 70px;
+      padding: 0 clamp(18px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 1px solid #29445d
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: .09em;
+      text-decoration: none;
+      font-size: .95rem;
+      line-height: 1.35
+    }
+
+    .brand span {
+      color: var(--cyan)
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 20px
+    }
+
+    .top-links a {
+      font-size: .78rem;
+      text-decoration: none;
+      color: #c5d5e0;
+      font-weight: 750;
+      letter-spacing: .07em
+    }
+
+    .top-links a:hover {
+      color: #fff
+    }
+
+    .online {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c5f3df;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .09em
+    }
+
+    .online:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #39c98a;
+      box-shadow: 0 0 0 4px #39c98a22
+    }
+
+    .hero {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      background: linear-gradient(120deg, #10243b, #173c58 72%, #155469);
+      color: #fff;
+      padding: 23px clamp(18px, 5vw, 68px) 19px
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto
+    }
+
+    .main {
+      max-width: 1280px;
+      margin: 0 auto
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #74d9d4;
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .19em
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.05;
+      letter-spacing: -.04em
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin: 10px 0 0;
+      color: #c2d2df;
+      line-height: 1.65;
+      font-size: .98rem
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 100%;
+      margin-top: 14px
+    }
+
+    .stat {
+      padding: 6px 12px;
+      border: 1px solid #ffffff20;
+      background: #ffffff0b;
+      border-radius: 12px
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #fff;
+      letter-spacing: -.03em
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 3px;
+      color: #b9cbd8;
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .main {
+      padding: 20px clamp(16px, 3vw, 34px) 36px
+    }
+
+    .progress-panel {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 8px 26px #14283d0a
+    }
+
+    .section-kicker {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase
+    }
+
+    .progress-title {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink)
+    }
+
+    .progress-meta {
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: right
+    }
+
+    .progress-track {
+      height: 9px;
+      margin-top: 14px;
+      background: #e8eef3;
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #20a77a, #39c8c4);
+      border-radius: 99px;
+      transition: width .25s ease
+    }
+
+    .section-head {
+      width: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 16px 0 9px
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.22rem;
+      letter-spacing: -.02em
+    }
+
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .83rem
+    }
+
+    .mission-board-scroll {
+      width: 100%;
+      height: 42vh;
+      min-height: 220px;
+      max-height: 430px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 5px 8px 5px 2px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #e8eef3;
+      scrollbar-width: thin;
+      scrollbar-color: #9aafbd #e8eef3
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 3px
+    }
+
+    .mission-card {
+      position: relative;
+      min-height: 104px;
+      padding: 13px 15px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 5px 18px #14283d08;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease
+    }
+
+    .mission-card.current {
+      border-color: #26a99f;
+      box-shadow: 0 0 0 2px #39c8c420, 0 8px 24px #14283d0c
+    }
+
+    .mission-card.completed {
+      border-color: #b9e1d0;
+      background: linear-gradient(145deg, #fff, #f7fcf9)
+    }
+
+    .mission-card.locked {
+      background: #f8fafc
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .mission-number {
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      color: #6d8294
+    }
+
+    .mission-status {
+      padding: 5px 8px;
+      border-radius: 99px;
+      background: #eef2f5;
+      color: #758594;
+      font-size: .61rem;
+      font-weight: 900;
+      letter-spacing: .08em
+    }
+
+    .current .mission-status {
+      background: #e2f7f4;
+      color: #087c76
+    }
+
+    .completed .mission-status {
+      background: #e4f5ec;
+      color: #13764f
+    }
+
+    .mission-card h3 {
+      margin: 0;
+      color: #172e42;
+      font-size: 1rem;
+      line-height: 1.3
+    }
+
+    .mission-card p {
+      margin: 0;
+      color: #6a7c8b;
+      font-size: .79rem;
+      line-height: 1.5
+    }
+
+    .card-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #80909d;
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .04em
+    }
+
+    .card-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #eef4f7;
+      color: #31546c;
+      font-size: .95rem
+    }
+
+    .completed .card-icon {
+      background: #e4f5ec;
+      color: #13764f
+    }
+
+    .current .card-icon {
+      background: #e2f7f4;
+      color: #087c76
+    }
+
+    .active-panel {
+      width: 100%;
+      position: relative;
+      top: auto;
+      z-index: 1;
+      margin-top: 12px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 8px 26px #14283d0a
+    }
+
+    .active-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px
+    }
+
+    .active-head h2 {
+      margin: 0;
+      font-size: 1.1rem
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 99px;
+      background: #e2f7f4;
+      color: #087c76;
+      font-size: .65rem;
+      font-weight: 900;
+      letter-spacing: .08em
+    }
+
+    .active-panel>p {
+      color: #647789;
+      line-height: 1.4;
+      font-size: .84rem;
+      margin: 9px 0
+    }
+
+    .answer-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 11px
+    }
+
+    .answer-form label {
+      grid-column: 1/-1;
+      font-size: .75rem;
+      font-weight: 850;
+      color: #43596c
+    }
+
+    .answer-form input {
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid #cbd7e0;
+      border-radius: 9px;
+      font: inherit;
+      font-size: .9rem;
+      outline: none
+    }
+
+    .answer-form input:focus {
+      border-color: #259f9a;
+      box-shadow: 0 0 0 3px #39c8c420
+    }
+
+    .answer-form button {
+      padding: 0 16px;
+      min-height: 38px;
+      border: 0;
+      border-radius: 9px;
+      background: #163b5a;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .07em;
+      cursor: pointer
+    }
+
+    .answer-form button:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .result {
+      min-height: 16px;
+      margin: 8px 0 0;
+      font-size: .82rem;
+      font-weight: 750
+    }
+
+    .notice {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid #f0d7a8;
+      background: #fff9ed;
+      color: #82551a;
+      border-radius: 9px;
+      font-size: .8rem;
+      line-height: 1.5
+    }
+
+    .notice.show {
+      display: block
+    }
+
+    .scroll-hint {
+      font-size: .65rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      color: #718596;
+      white-space: nowrap
+    }
+
+    .board-heading {
+      margin-top: 14px
+    }
+
+    .mission-board-scroll:focus {
+      outline: 2px solid #39c8c4;
+      outline-offset: 2px
+    }
+
+    .mission-board-scroll {
+      overscroll-behavior-y: contain;
+      scroll-behavior: smooth
+    }
+
+    .active-panel {
+      box-shadow: 0 10px 28px #14283d14
+    }
+
+    .hidden-note {
+      margin-top: 15px;
+      padding: 14px 16px;
+      border: 1px dashed #c8d3dd;
+      border-radius: 11px;
+      color: #687b8b;
+      background: #f8fafc;
+      font-size: .78rem;
+      line-height: 1.5
+    }
+
+    .footer {
+      padding: 22px;
+      text-align: center;
+      color: #8393a0;
+      font-size: .7rem;
+      letter-spacing: .1em
+    }
+
+    .hero.hero-split {
+      padding: 24px clamp(18px, 4vw, 56px);
+      background: linear-gradient(120deg, #10243b, #173c58 72%, #155469)
+    }
+
+    .hero-layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+      gap: 28px;
+      align-items: center
+    }
+
+    .hero-split .hero-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      text-align: left
+    }
+
+    .hero-split .hero-copy {
+      max-width: 620px
+    }
+
+    .hero-split .stats {
+      max-width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 14px
+    }
+
+    .hero-progress {
+      min-width: 0
+    }
+
+    .hero-progress .progress-panel {
+      width: 100%;
+      min-height: 145px;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 20px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #ffffff55;
+      box-shadow: 0 12px 30px #071a2b30
+    }
+
+    .hero-progress .progress-meta {
+      text-align: left;
+      font-weight: 700
+    }
+
+    .hero-progress .progress-title {
+      color: var(--ink)
+    }
+
+    @media(max-width:760px) {
+      .hero.hero-split {
+        padding: 22px 16px
+      }
+
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 18px
+      }
+
+      .hero-split .hero-inner {
+        text-align: center
+      }
+
+      .hero-split .hero-copy {
+        margin-left: auto;
+        margin-right: auto
+      }
+
+      .hero-progress .progress-panel {
+        min-height: 0
+      }
+    }
+
+    @media(max-width:900px) {
+      .mission-board-scroll {
+        height: 40vh;
+        min-height: 210px;
+        max-height: 380px
+      }
+    }
+
+    @media(max-width:600px) {
+      .main {
+        width: calc(100% - 24px)
+      }
+
+      .mission-board-scroll {
+        height: 38vh;
+        min-height: 190px;
+        max-height: 330px
+      }
+
+      .scroll-hint {
+        display: none
+      }
+
+      .active-panel {
+        top: 6px;
+        padding: 14px
+      }
+
+      .topbar {
+        align-items: flex-start;
+        padding-top: 16px;
+        padding-bottom: 16px
+      }
+
+      .top-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end
+      }
+
+      .online {
+        display: none
+      }
+
+      .hero {
+        padding-top: 21px;
+        padding-bottom: 17px
+      }
+
+      .stats {
+        gap: 8px;
+        margin-top: 12px
+      }
+
+      .stat {
+        padding: 7px 10px
+      }
+
+      .stat strong {
+        font-size: 1.25rem
+      }
+
+      .stat span {
+        font-size: .62rem
+      }
+
+      .progress-panel {
+        grid-template-columns: 1fr
+      }
+
+      .progress-meta {
+        text-align: left
+      }
+
+      .mission-grid {
+        grid-template-columns: 1fr
+      }
+
+      .mission-card {
+        min-height: 112px
+      }
+
+      .answer-form {
+        grid-template-columns: 1fr
+      }
+
+      .answer-form button {
+        min-height: 45px
+      }
+    }
+
+    .mission-answer {
+      display: grid;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border: 1px solid #b9e1d0;
+      border-radius: 9px;
+      background: #f1faf5
+    }
+
+    .mission-answer span {
+      color: #13764f;
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .1em
+    }
+
+    .mission-answer strong {
+      color: #173c58;
+      font-size: .86rem;
+      overflow-wrap: anywhere
+    }
+
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(7, 20, 34, .68);
+      backdrop-filter: blur(4px)
+    }
+
+    .welcome-overlay[hidden] {
+      display: none
+    }
+
+    .welcome-modal {
+      position: relative;
+      width: min(100%, 500px);
+      padding: 34px 30px 30px;
+      border: 1px solid #dce7ef;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 80px #06152555;
+      text-align: center
+    }
+
+    .welcome-modal .welcome-kicker {
+      margin: 0 0 10px;
+      color: #168b91;
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .16em
+    }
+
+    .welcome-modal h2 {
+      margin: 0;
+      color: #163b5a;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      letter-spacing: -.04em
+    }
+
+    .welcome-modal p {
+      margin: 12px auto 23px;
+      max-width: 360px;
+      color: #647789;
+      line-height: 1.6
+    }
+
+    .welcome-close {
+      position: absolute;
+      top: 11px;
+      right: 13px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #eef3f6;
+      color: #526779;
+      font-size: 1.35rem;
+      cursor: pointer
+    }
+
+    .welcome-start {
+      min-height: 46px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #163b5a;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .09em;
+      cursor: pointer
+    }
+
+    .welcome-start:hover {
+      background: #205477
+    }
+
+    @media(max-width:520px) {
+      .welcome-modal {
+        padding: 32px 20px 24px
+      }
+    }
+
+    \n
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">✈ AIRPORT<br><span>GATEZERO</span></a>
+    <nav class="top-links" aria-label="Main navigation">
+      <span class="online">LOCAL LAB</span>
+    </nav>
+  </header>
+
+  <section class="hero hero-split">
+    <div class="hero-layout">
+      <div class="hero-inner">
+        <p class="eyebrow">OFFLINE CYBERSECURITY TRAINING PROGRAM</p>
+        <h1>Mission Control</h1>
+        <p class="hero-copy">Investigate the Airport GateZero environment, identify security weaknesses and validate
+          your findings. Every mission is part of one continuous security investigation.</p>
+        <div class="stats" aria-label="Mission statistics">
+          <div class="stat"><strong id="completedStat">00</strong><span>Completed</span></div>
+          <div class="stat"><strong id="currentStat">01</strong><span>Current mission</span></div>
+          <div class="stat"><strong>10</strong><span>Total missions</span></div>
+        </div>
+      </div>
+      <div class="hero-progress">
+        <section class="progress-panel" aria-label="Mission progress">
+          <div>
+            <p class="section-kicker">Your operation</p>
+            <h2 class="progress-title" id="progressTitle">Mission progress</h2>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressBar"></div>
+            </div>
+          </div>
+          <div class="progress-meta" id="progressLabel">0 of 11 missions completed · 0%</div>
+        </section>
+        <div class="progress-actions" style="margin-top:10px;display:flex;justify-content:flex-end">
+          <button id="resetMissionsButton" type="button"
+            style="padding:10px 16px;border:1px solid #b94a54;border-radius:9px;background:#fff;color:#a52d38;font-weight:850;cursor:pointer">RESET
+            MISSIONS</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+
+
+    <section class="active-panel" id="activePanel" aria-labelledby="activeTitle">
+      <div class="active-head">
+        <h2 id="activeTitle">Current assignment · CTF 01</h2><span class="tag" id="activeTag">READY</span>
+      </div>
+      <p id="activeDescription">Decode the Base64 SSID and identify the Wi-Fi password.</p>
+      <a id="missionRouteLink" href="#" target="_blank" rel="noopener" style="display:none">OPEN MISSION PAGE</a>
+      <form class="answer-form" id="answerForm">
+        <label for="answer">Submit your finding / FLAG</label>
+        <input id="answer" name="answer" autocomplete="off" placeholder="Enter your answer when ready" required>
+        <button id="submitButton" type="submit">VALIDATE MISSION</button>
+      </form>
+      <p class="result" id="result" role="status" aria-live="polite"></p>
+      <div class="notice" id="backendNotice"></div>
+    </section>
+
+    <div class="section-head board-heading">
+      <div>
+        <h2>Mission board</h2>
+        <p>Scroll through the missions. Future assignments remain locked until the current objective is validated.</p>
+      </div>
+      <span class="scroll-hint">SCROLL TO EXPLORE ↓</span>
+    </div>
+    <section class="mission-board-scroll" tabindex="0" aria-label="Scrollable mission board">
+      <div class="mission-grid" id="missionGrid" aria-label="CTF missions"></div>
+    </section>
+
+    <div class="hidden-note">Some operations are intentionally undisclosed. Discover them through your investigation
+      rather than relying on the mission board.</div>
+  </main>
+  <footer class="footer">AIRPORT GATEZERO · OFFLINE CTF ENVIRONMENT</footer>
+
+
+  <div class="welcome-overlay" id="welcomeOverlay" hidden>
+    <section class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"
+      aria-describedby="welcomeMessage">
+      <button class="welcome-close" id="welcomeClose" type="button" aria-label="Close welcome message">×</button>
+      <p class="welcome-kicker">AIRPORT GATEZERO · SECURITY OPERATIONS</p>
+      <h2 id="welcomeTitle">Welcome to Airport GateZero!</h2>
+      <p id="welcomeMessage">Your cybersecurity investigation starts now.</p>
+      <button class="welcome-start" id="startInvestigation" type="button">START INVESTIGATION</button>
+    </section>
+  </div>
+  \n <div class="welcome-overlay" id="finalMissionOverlay" hidden>
+    <section class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="finalMissionTitle"
+      aria-describedby="finalMissionMessage">
+      <button class="welcome-close" id="finalMissionClose" type="button"
+        aria-label="Close final mission message">×</button>
+      <p class="welcome-kicker">AIRPORT GATEZERO · FINAL MISSION</p>
+      <h2 id="finalMissionTitle">CTF 09 validated!</h2>
+      <p id="finalMissionMessage">CTF 10 is unlocked. Open the Last Mission page, reveal the MFA password with F12, then
+        return here and submit it as your CTF 10 answer.</p>
+      <a class="welcome-start" id="openFinalMission" href="/final-mission" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">OPEN LAST MISSION</a>
+    </section>
+  </div>
+  <script>
+    const missions = [
+      { id: 1, title: 'Wi-Fi Password Discovery', desc: 'Decode the Base64 SSID and identify the Wi-Fi password.', icon: '⌁' },
+      { id: 2, title: 'Image Investigation', desc: 'Inspect the airport image and discover the hidden clue. Identify the file it points to.', icon: '▣' },
+      { id: 3, title: 'Hidden Source Investigation', desc: 'Use browser developer tools (F12) to inspect the page source and discover the hidden wordlist filename.', icon: '⌘' },
+      { id: 4, title: 'Registration Portal – Wordlist Investigation', desc: 'Inspect the registration page source and robots.txt. Find the 9,000-entry password wordlist and recover the training account password.', icon: '♙' },
+      { id: 5, title: 'Airport Heartbeat Investigation', desc: 'Capture the UDP heartbeat in Wireshark on UDP port 5001. Inspect INTENDED_SERVER and submit the server IP address.', icon: '⇄' },
+      { id: 6, title: 'Admin Authentication – Hash Recovery', desc: 'Inspect registration records and recover the administrator password from its SHA-256 hash. Submit the password only.', icon: '⚙' },
+      { id: 7, title: 'Passenger Manifest Investigation', desc: 'Investigate passenger manifests and identify the passenger scheduled to fly to Paris.', icon: '▤' },
+      { id: 8, title: 'Log File Discovery', desc: 'Use Gobuster to enumerate .log files under /logs/ and inspect event.log.', icon: '⌕' },
+      { id: 9, title: 'Wireshark Card Number Investigation', desc: 'Inspect the authorized Wireshark capture and identify the card number transmitted in the traffic.', icon: '▣' },
+      { id: 10, title: 'MFA Password Discovery', desc: 'Open the Last Mission page, inspect the masked password field with F12, reveal the MFA password, and submit it here.', icon: '◈' },
+      { id: 11, title: 'Final Wi-Fi Handshake', desc: 'Open /final-mission-CTF, connect to the new Airport GateZero SSID, recover its WPA2 password, and submit it here.', icon: '⌁' }
+    ];
+    let backendReady = false;
+    let completed = 0;
+    let current = 1;
+    let submitting = false;
+    const validatedAnswers = new Map();
+    const grid = document.getElementById('missionGrid');
+    const answerForm = document.getElementById('answerForm');
+    const answerInput = document.getElementById('answer');
+    const submitButton = document.getElementById('submitButton');
+    const result = document.getElementById('result');
+    const notice = document.getElementById('backendNotice');
+
+    function statusFor(id) {
+      if (id <= completed) return 'COMPLETED';
+      if (id === current && current !== 0) return 'CURRENT';
+      return 'LOCKED';
+    }
+    function render() {
+      grid.replaceChildren();
+      missions.forEach(m => {
+        const status = statusFor(m.id);
+        const card = document.createElement('article');
+        card.className = 'mission-card ' + (status === 'COMPLETED' ? 'completed' : status === 'CURRENT' ? 'current' : 'locked');
+        const top = document.createElement('div'); top.className = 'card-top';
+        const number = document.createElement('span'); number.className = 'mission-number'; number.textContent = 'CTF ' + String(m.id).padStart(2, '0');
+        const badge = document.createElement('span'); badge.className = 'mission-status'; badge.textContent = status;
+        top.append(number, badge);
+        const title = document.createElement('h3'); title.textContent = m.title;
+        const desc = document.createElement('p'); desc.textContent = m.desc;
+        const bottom = document.createElement('div'); bottom.className = 'card-bottom';
+        const icon = document.createElement('span'); icon.className = 'card-icon'; icon.textContent = status === 'COMPLETED' ? '✓' : m.icon;
+        const state = document.createElement('span'); state.textContent = status === 'COMPLETED' ? 'OBJECTIVE VERIFIED' : status === 'CURRENT' ? 'AVAILABLE' : 'AWAITING UNLOCK';
+        bottom.append(icon, state); card.append(top, title, desc, bottom);
+        if (status === 'COMPLETED' && validatedAnswers.has(m.id)) {
+          const answerBox = document.createElement('div'); answerBox.className = 'mission-answer';
+          const label = document.createElement('span'); label.textContent = 'VALIDATED ANSWER';
+          const value = document.createElement('strong'); value.textContent = validatedAnswers.get(m.id);
+          answerBox.append(label, value); card.append(answerBox);
+        }
+        grid.append(card);
+      });
+      document.getElementById('completedStat').textContent = String(completed).padStart(2, '0');
+      document.getElementById('currentStat').textContent = current === 0 ? '—' : String(current).padStart(2, '0');
+      document.getElementById('progressLabel').textContent = `${completed} of 11 missions completed · ${Math.round(completed / 11 * 100)}%`;
+      document.getElementById('progressBar').style.width = (completed / 11 * 100) + '%';
+      document.getElementById('activeTitle').textContent = current === 0 ? 'All missions completed' : `Current assignment · CTF ${String(current).padStart(2, '0')}`;
+      document.getElementById('activeTag').textContent = current === 0 ? 'COMPLETE' : (backendReady ? 'CURRENT' : 'OFFLINE');
+      answerForm.style.display = backendReady && current !== 0 ? 'grid' : 'none';
+      const missionLink = document.getElementById('missionRouteLink');
+      if (missionLink) { missionLink.style.display = 'none'; missionLink.removeAttribute('href'); }
+      answerInput.disabled = !backendReady || current === 0 || submitting;
+      submitButton.disabled = !backendReady || current === 0 || submitting;
+      if (current === 0) {
+        document.getElementById('activeDescription').textContent = 'Congratulations. You have completed all 11 Airport GateZero missions.';
+      }
+    }
+    async function loadParticipantResults() {
+      try {
+        const response = await fetch('/api/ctf/results', { cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || response.status);
+        const rows = data.results || [];
+        validatedAnswers.clear();
+        rows.forEach(item => {
+          if (Number(item.mission) >= 1 && Number(item.mission) <= 11) {
+            validatedAnswers.set(Number(item.mission), String(item.answer ?? ''));
+          }
+        });
+        render();
+      } catch (error) {
+        console.warn('Unable to load saved mission answers:', error);
+      }
+    }
+
+    let welcomeTimer = null;
+    async function maybeScheduleWelcome(showWelcome) {
+      if (!showWelcome || welcomeTimer !== null) return;
+      // Start the six-second delay only after the backend confirms that at least
+      // the first mission has been validated and this participant has not seen it.
+      welcomeTimer = window.setTimeout(async () => {
+        try {
+          const response = await fetch('/api/ctf/welcome-seen', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            cache: 'no-store'
+          });
+          const data = await response.json();
+          if (response.ok && data.ok === true && data.welcome_shown === true) {
+            const overlay = document.getElementById('welcomeOverlay');
+            overlay.hidden = false;
+            document.getElementById('welcomeClose').focus();
+          }
+        } catch (error) {
+          console.error('Unable to persist welcome popup state:', error);
+        } finally {
+          welcomeTimer = null;
+        }
+      }, 4000);
+    }
+    async function loadState() {
+      try {
+        const response = await fetch('/api/ctf/state', { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (Number(data.total) !== 11) throw new Error(`Firmware reports ${data.total ?? 'an unknown number'} missions; this dashboard expects 11.`);
+        backendReady = true;
+        completed = Math.max(0, Math.min(10, Number(data.completed) || 0));
+        current = Number(data.current);
+        if (!Number.isInteger(current) || current < 0 || current > 11) current = completed >= 11 ? 0 : completed + 1;
+        if (data.title) document.getElementById('activeTitle').textContent = current === 0 ? 'All missions completed' : `Current assignment · CTF ${String(current).padStart(2, '0')} · ${data.title}`;
+        const routeLink = document.getElementById('missionRouteLink');
+        if (routeLink && data.route && (current === 10 || current === 11)) { routeLink.href = data.route; routeLink.textContent = current === 10 ? 'OPEN LAST MISSION' : 'OPEN FINAL WI-FI MISSION'; routeLink.style.display = 'inline-flex'; }
+        const active = missions.find(m => m.id === current);
+        document.getElementById('activeDescription').textContent = current === 0 ? 'Congratulations. You have completed all 11 Airport GateZero missions.' : (data.description || active?.desc || 'Investigate the current objective.');
+        notice.classList.remove('show');
+        render();
+        await loadParticipantResults();
+        if (data.welcome_pending === true) maybeScheduleWelcome(true);
+      } catch (error) {
+        backendReady = false;
+        render();
+        notice.classList.add('show');
+        notice.textContent = 'Unable to synchronize with the ESP32: ' + error.message + ' Validation is disabled until the firmware state is available.';
+      }
+    }
+    answerForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!backendReady || current === 0 || submitting) return;
+      submitting = true; render();
+      result.textContent = 'Validating your finding...'; result.style.color = '#647789';
+      try {
+        const body = new URLSearchParams({ answer: answerInput.value });
+        const response = await fetch('/api/ctf/submit', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        const data = await response.json();
+        result.textContent = data.message || (response.ok ? 'Validation completed.' : 'Validation failed.');
+        if (response.ok && data.ok === true && data.answer) result.textContent += ' Validated answer: ' + data.answer;
+        result.style.color = (response.ok && data.ok !== false) ? '#16865b' : '#b42332';
+        if (response.ok && data.ok === true) {
+          answerInput.value = '';
+          if (Number(data.completed) === 9) {
+            window.setTimeout(() => {
+              const finalOverlay = document.getElementById('finalMissionOverlay');
+              finalOverlay.hidden = false;
+              document.getElementById('finalMissionClose').focus();
+            }, 4000);
+          }
+          await loadState();
+        }
+      } catch (error) {
+        result.textContent = 'Unable to submit: ' + error.message; result.style.color = '#b42332';
+      } finally {
+        submitting = false; render();
+      }
+    });
+    document.getElementById('welcomeClose').addEventListener('click', () => {
+      document.getElementById('welcomeOverlay').hidden = true;
+    });
+    document.getElementById('finalMissionClose').addEventListener('click', () => {
+      document.getElementById('finalMissionOverlay').hidden = true;
+    });
+    document.getElementById('startInvestigation').addEventListener('click', () => {
+      window.open('/welcome', '_blank', 'noopener');
+    });
+
+    document.getElementById('resetMissionsButton').addEventListener('click', async () => {
+      // Before CTF 09 is completed, reset immediately without a confirmation popup.
+      // Only after CTF 10 is completed and CTF 11 is reached may reset restore the original Wi-Fi network.
+      const reachedMission11 = completed >= 10;
+      if (reachedMission11 && !window.confirm('Reset all mission progress and restore the original Airport GateZero Wi-Fi network?')) return;
+
+      const button = document.getElementById('resetMissionsButton');
+      button.disabled = true;
+      button.textContent = 'RESETTING...';
+      try {
+        const response = await fetch('/api/ctf/reset', { method: 'POST', cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Reset failed');
+
+        // Clear the previous validation feedback and submitted answer from the active panel.
+        result.textContent = '';
+        result.style.color = '';
+        answerInput.value = '';
+        const backendNotice = document.getElementById('backendNotice');
+        backendNotice.classList.remove('show');
+        backendNotice.textContent = '';
+
+        if (data.restarting) {
+          button.textContent = 'RESET SENT · RECONNECTING';
+        } else {
+          await loadState();
+          button.disabled = false;
+          button.textContent = 'RESET MISSIONS';
+        }
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = 'RESET MISSIONS';
+        alert('Unable to reset missions: ' + error.message);
+      }
+    });
+
+    loadState();
+  </script>
+</body>
+
+</html>
