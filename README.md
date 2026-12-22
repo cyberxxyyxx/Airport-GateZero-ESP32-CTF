@@ -33,11 +33,13 @@ Get the latest beta release of Airport GateZero.
 6. Upload the LittleFS filesystem using your installed LittleFS uploader.
 7. Upload the firmware to your ESP32.
 
-<mark>**8. your first CTF - the SSID is your password / decode the SSID (base64)**</mark>
+<mark>**8. The first CTF - the SSID is your password / decode the SSID (base64)**</mark>
 
-<mark>**9. connect tot the ESP32/CTF Wifi access point**</mark>
+<mark>**9. Connect to the Airport GateZero ESP32 Wi-Fi access point.**</mark>
 
-<mark>**10. access http://192.168.4.1/index.html**</mark>
+<mark>**10. Open your browser and navigate to http://192.168.4.1/**</mark>
+
+<mark>**11. Enjoy your CTF journey!**</mark>
 
 ### Transparency & Open Source
 
