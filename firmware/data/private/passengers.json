@@ -1,0 +1,59 @@
+{
+  "passengers": [
+    {
+      "id": 1001,
+      "name": "Andrei Popescu",
+      "username": "john",
+      "email": "john@cyberdemo.ctf",
+      "date_of_birth": "1992-03-14",
+      "nationality": "Romanian",
+      "residence": "Arad, Romania",
+      "passport_ref": "DEMO-RO-1001",
+      "flight": "HL102"
+    },
+    {
+      "id": 1002,
+      "name": "Lukas Schneider",
+      "username": "david",
+      "email": "david@cyberdemo.ctf",
+      "date_of_birth": "1988-11-02",
+      "nationality": "German",
+      "residence": "Munich, Germany",
+      "passport_ref": "DEMO-DE-1002",
+      "flight": "HL205"
+    },
+    {
+      "id": 1003,
+      "name": "Camille Laurent",
+      "username": "sarah",
+      "email": "sarah@cyberdemo.ctf",
+      "date_of_birth": "1995-06-27",
+      "nationality": "French",
+      "residence": "Lyon, France",
+      "passport_ref": "DEMO-FR-1003",
+      "flight": "HL310"
+    },
+    {
+      "id": 1004,
+      "name": "Oliver Thompson",
+      "username": "michael",
+      "email": "michael@cyberdemo.ctf",
+      "date_of_birth": "1990-01-19",
+      "nationality": "British",
+      "residence": "London, United Kingdom",
+      "passport_ref": "DEMO-UK-1004",
+      "flight": "HL404"
+    },
+    {
+      "id": 1005,
+      "name": "Matteo Rossi",
+      "username": "emma",
+      "email": "emma@cyberdemo.ctf",
+      "date_of_birth": "1998-09-08",
+      "nationality": "Italian",
+      "residence": "Milan, Italy",
+      "passport_ref": "DEMO-IT-1005",
+      "flight": "HL205"
+    }
+  ]
+}
