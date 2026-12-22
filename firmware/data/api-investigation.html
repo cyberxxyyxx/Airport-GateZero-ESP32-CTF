@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CTF 13 | API Investigation</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .api-panel{background:#fff;border:1px solid #dce5ee;border-radius:12px;padding:18px;margin:18px 0}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101d2b;color:#d9f3ff;padding:14px;border-radius:8px;min-height:60px}
+    .api-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .api-actions button{margin:0}
+    input{max-width:260px;padding:11px;border:1px solid #b9c8d6;border-radius:7px}
+    .notice{border-left:4px solid #d69a2d;padding:12px;background:#fff8e9}
+    .muted{color:#63758a}
+  </style>
+</head>
+<body>
+<header><a class="brand" href="/">✈ AIRPORT <span>CYBER AZA</span></a><a href="/dashboard">MISSIONS</a></header>
+<main>
+  <p class="eyebrow">CTF 13 · APPSEC / API INVESTIGATION</p>
+  <h1>Airport Passenger API</h1>
+  <p class="lead">Investigate the fictional airport API. Use the controls or inspect the same endpoints with curl, browser DevTools, or Burp Suite.</p>
+  <p class="notice"><b>Lab notice:</b> This intentionally vulnerable API uses synthetic passenger records on the isolated ESP32 training network. Do not reuse this design in a real application.</p>
+
+  <section class="api-panel">
+    <h2>1. API Discovery</h2>
+    <p class="muted">Query the public API endpoints and inspect the JSON responses.</p>
+    <div class="api-actions">
+      <button onclick="callApi('/api/status')">GET /api/status</button>
+      <button onclick="callApi('/api/flights')">GET /api/flights</button>
+      <button onclick="callApi('/api/passengers')">GET /api/passengers</button>
+      <button onclick="callApi('/api/mission')">GET /api/mission</button>
+    </div>
+    <pre id="output" aria-live="polite">API response appears here.</pre>
+  </section>
+
+  <section class="api-panel">
+    <h2>2. Passenger Manifest</h2>
+    <p>Choose a passenger ID and inspect the manifest response. Compare the returned records with the passenger list.</p>
+    <label for="passengerId">Passenger ID</label>
+    <input id="passengerId" type="number" value="1001" min="1">
+    <button onclick="getManifest()">GET /api/manifest</button>
+    <pre id="manifestOutput">Manifest response appears here.</pre>
+    <p class="muted">Investigation question: does the API verify that the requester is allowed to access the selected passenger record?</p>
+  </section>
+
+  <section class="api-panel">
+    <h2>3. Submit the CTF Flag</h2>
+    <p>After identifying the API authorization weakness and following the evidence, submit the flag.</p>
+    <form id="flagForm">
+      <label for="flag">Flag</label><br>
+      <input id="flag" type="text" placeholder="FLAG{...}" required>
+      <button type="submit">SUBMIT FLAG</button>
+    </form>
+    <p id="flagStatus" role="status"></p>
+  </section>
+
+  <section class="api-panel">
+    <h2>Suggested manual tests</h2>
+    <pre>GET http://192.168.4.1/api/status
+GET http://192.168.4.1/api/flights
+GET http://192.168.4.1/api/passengers
+GET http://192.168.4.1/api/manifest?id=1001
+GET http://192.168.4.1/api/manifest?id=1002
+GET http://192.168.4.1/api/manifest?id=1003</pre>
+    <p class="muted">Learning objectives: REST endpoints, HTTP GET/POST, JSON, object identifiers, IDOR/BOLA, authentication versus authorization.</p>
+  </section>
+</main>
+<footer>AIRPORT GATEZERO · OFFLINE APPSEC TRAINING LAB</footer>
+<script>
+async function callApi(path) {
+  const out = document.getElementById('output');
+  out.textContent = 'Loading...';
+  try {
+    const response = await fetch(path);
+    const body = await response.json();
+    out.textContent = 'HTTP ' + response.status + '\\n' + JSON.stringify(body, null, 2);
+  } catch (error) { out.textContent = 'Request failed: ' + error.message; }
+}
+async function getManifest() {
+  const id = document.getElementById('passengerId').value;
+  const out = document.getElementById('manifestOutput');
+  out.textContent = 'Loading...';
+  try {
+    const response = await fetch('/api/manifest?id=' + encodeURIComponent(id));
+    const body = await response.json();
+    out.textContent = 'HTTP ' + response.status + '\\n' + JSON.stringify(body, null, 2);
+  } catch (error) { out.textContent = 'Request failed: ' + error.message; }
+}
+document.getElementById('flagForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const status = document.getElementById('flagStatus');
+  const body = new URLSearchParams({answer: document.getElementById('flag').value});
+  try {
+    const response = await fetch('/api/flag', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+    const result = await response.json();
+    status.textContent = result.message;
+  } catch (error) { status.textContent = 'Request failed: ' + error.message; }
+});
+</script>
+</body>
+</html>
