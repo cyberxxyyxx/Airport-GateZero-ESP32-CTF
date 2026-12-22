@@ -1,0 +1,20 @@
+{
+  "tickets": [
+    {
+      "id": "PASS-2026-001",
+      "title": "Passenger data access issue",
+      "passenger": "John / HL1001",
+      "description": "Passenger reports that information in the account does not appear to belong entirely to him.",
+      "status": "OPEN",
+      "severity": "HIGH"
+    },
+    {
+      "id": "PAY-2026-002",
+      "title": "Payment processing failure",
+      "passenger": "John / HL1001",
+      "description": "Passenger John selected Bucharest (OTP) to London (LHR), flight HL404. Capture the local HTTP demo payment request in Wireshark and identify the synthetic card_demo_number value.",
+      "status": "LOCKED",
+      "severity": "HIGH"
+    }
+  ]
+}
