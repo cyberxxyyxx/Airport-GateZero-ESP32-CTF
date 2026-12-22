@@ -10,22 +10,37 @@ Airport GateZero is a hardware-based Capture The Flag (CTF) training platform bu
 - **[Download LittleFS files (data.zip)](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/data.zip)**
 - **[Browse the complete v0.1.0-beta folder](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/tree/main/Airport%20GateZero%20v0.1.0-beta)**
 
-## Installation
+## Download & Installation
 
-1. Download the firmware file and `data.zip` from the links above.
-2. Create an Arduino sketch folder named `Airport_Cyber_GateZero_beta`.
-3. Place `Airport_Cyber_GateZero_beta.ino` inside that folder.
-4. Extract `data.zip` into the same folder. The extracted `data` directory must sit beside the `.ino` file.
-5. Open the `.ino` file in Arduino IDE and select the correct ESP32 board and COM port for your hardware.
-6. Install the required Arduino libraries and ESP32 board support used by the firmware.
-7. Upload the LittleFS filesystem using the LittleFS uploader installed in your Arduino IDE. In Arduino IDE 2.x, press **Ctrl + Shift + P** and search for the uploader's LittleFS command. The exact command label depends on the uploader version.
-8. Upload the firmware to the ESP32.
+### 1. Download
+
+Download the Airport GateZero ZIP or RAR package from GitHub Releases.
+
+### 2. Prepare the Files
+
+- Extract the archive.
+- Open the `firmware` folder in Arduino IDE.
+- Keep the `data` folder inside the project directory.
+
+### 3. Upload LittleFS Files
+
+1. Open Arduino IDE.
+2. Press **CTRL + SHIFT + P**.
+3. Search for the LittleFS upload command.
+4. Select **Upload LittleFS to Pico/ESP8266/ESP32** (depending on your installed uploader).
+5. Wait for the upload to finish.
+
+### 4. Upload Firmware
+
+Select your ESP32 board and COM port, then click **Upload** in Arduino IDE.
+
+### Important
+
+Make sure the `firmware` and `data` folders belong to the same project version.
 
 ![Airport GateZero installation](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/images/1_image-1.PNG)
 
 ![LittleFS upload](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/images/2_image-2.PNG)
-
-**Important:** The firmware and LittleFS `data` directory must come from the same release. Uploading LittleFS replaces the filesystem contents on the device. Back up any files you need before uploading.
 
 ## Firmware Review – v0.1.0-beta
 
