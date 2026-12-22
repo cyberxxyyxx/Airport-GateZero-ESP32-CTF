@@ -1,0 +1,40 @@
+{
+  "flights": [
+    {
+      "flight_id": "HL102",
+      "origin": "Arad (ARW)",
+      "destination": "Bucharest (OTP)",
+      "departure": "08:30",
+      "status": "Boarding",
+      "gate": "G04",
+      "price_eur": 89.0
+    },
+    {
+      "flight_id": "HL205",
+      "origin": "Bucharest (OTP)",
+      "destination": "Milan (MXP)",
+      "departure": "09:45",
+      "status": "Available",
+      "gate": "G07",
+      "price_eur": 249.0
+    },
+    {
+      "flight_id": "HL310",
+      "origin": "Bucharest (OTP)",
+      "destination": "Paris (CDG)",
+      "departure": "12:20",
+      "status": "On Time",
+      "gate": "G02",
+      "price_eur": 219.0
+    },
+    {
+      "flight_id": "HL404",
+      "origin": "Bucharest (OTP)",
+      "destination": "London (LHR)",
+      "departure": "16:10",
+      "status": "Investigation Required",
+      "gate": "G09",
+      "price_eur": 279.0
+    }
+  ]
+}
