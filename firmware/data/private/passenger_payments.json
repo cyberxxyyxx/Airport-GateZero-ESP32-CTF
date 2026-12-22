@@ -1,0 +1,13 @@
+{
+  "payment_methods": [
+    {
+      "passenger_id": 1001,
+      "brand": "VISA",
+      "last4": "4243",
+      "expiry": "08/28",
+      "token": "pm_demo_1001",
+      "status": "ACTIVE",
+      "cardholder": "JOHN PASSENGER"
+    }
+  ]
+}
