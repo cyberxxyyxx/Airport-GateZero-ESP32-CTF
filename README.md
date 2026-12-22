@@ -35,7 +35,9 @@ Get the latest beta release of Airport GateZero.
 
 <mark>**8. your first CTF - the SSID is your password / decode the SSID (base64)**</mark>
 
-<mark>**9. access http://192.168.4.1/index.html**</mark>
+<mark>**9. connect tot the ESP32/CTF Wifi access point**</mark>
+
+<mark>**10. access http://192.168.4.1/index.html**</mark>
 
 ### Transparency & Open Source
 
