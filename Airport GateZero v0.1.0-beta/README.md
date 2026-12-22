@@ -17,6 +17,8 @@ Download the Airport GateZero ZIP package from GitHub Releases.
 4. Select **Upload LittleFS to Pico/ESP8266/ESP32** (depending on your installed uploader).
 5. Wait for the upload to finish.
 
+![Airport GateZero - Screenshot 2](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/images/2_image-2.PNG)
+
 ## 4. Upload Firmware
 Select your ESP32 board and COM port, then click **Upload** in Arduino IDE.
 
