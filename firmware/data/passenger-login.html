@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Passenger Login | Airport GateZero</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .login-card {
+      max-width: 520px;
+      margin: 32px auto
+    }
+
+    #loginStatus {
+      min-height: 24px;
+      margin-top: 14px;
+      font-weight: 600
+    }
+  </style>
+</head>
+
+<body>
+  <header><a class="brand" href="/">✈ AIRPORT <span>CYBER AZA</span></a><span class="tag">PASSENGER ACCESS</span>
+  </header>
+  <main class="narrow login-card">
+    <p class="eyebrow">PASSENGER PORTAL</p>
+    <h1>Passenger Portal</h1>
+    <p class="lead">Access your passenger account to view airport information, flight details and your passenger
+      manifest.</p>
+    <section class="panel">
+      <form id="passengerLogin">
+        <label>Passenger username
+          <input id="email" name="email" type="text" placeholder="john" autocomplete="username" maxlength="254"
+            required>
+        </label>
+        <label>Password
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="64" required>
+        </label>
+        <button type="submit">SIGN IN</button>
+      </form>
+      <p id="loginStatus" role="status" aria-live="polite"></p>
+
+  </main>
+  <footer>AIRPORT GATEZERO · PASSENGER PORTAL</footer>
+  <script>
+    document.getElementById('passengerLogin').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = document.getElementById('loginStatus');
+      status.textContent = 'Authenticating...';
+      const body = new URLSearchParams({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      });
+      try {
+        const response = await fetch('/api/passenger/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+          credentials: 'same-origin'
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          status.textContent = result.message || 'Login failed.';
+          return;
+        }
+        window.location.href = '/passenger/dashboard';
+      } catch (error) {
+        status.textContent = 'Could not contact the ESP32 API: ' + error.message;
+      }
+    });
+  </script>
+</body>
+
+</html>
