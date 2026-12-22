@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Airport GateZero</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f4f7fa;
+            color: #17364f;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .welcome-content {
+            width: min(100% - 32px, 1240px);
+            margin: 0 auto;
+            padding: clamp(24px, 5vh, 52px) 0 32px;
+        }
+        .hero {
+            width: 100%;
+            text-align: center;
+        }
+        .eyebrow {
+            margin: 0 0 12px;
+            color: #168b91;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+        h1 {
+            margin: 0;
+            color: #173b59;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -.045em;
+        }
+        .lead {
+            max-width: 720px;
+            margin: 14px auto 24px;
+            color: #647789;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            line-height: 1.65;
+        }
+        .airport-image {
+            width: 100%;
+            max-width: 1120px;
+            margin: 26px auto;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #e8eef3;
+            box-shadow: 0 16px 42px rgba(17, 47, 70, .12);
+        }
+        .airport-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 68vh;
+            object-fit: contain;
+            object-position: center;
+        }
+        .mission-hint {
+            margin: 28px 0 8px;
+            color: #168b91;
+            font-size: .75rem;
+            font-weight: 900;
+            letter-spacing: .15em;
+        }
+        .mission-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #52697b;
+            line-height: 1.65;
+        }
+        @media (max-width: 640px) {
+            .welcome-content { width: min(100% - 24px, 1240px); padding-top: 28px; }
+            .airport-image { margin: 20px auto; border-radius: 10px; }
+            .airport-image img { max-height: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="welcome-content">
+        <main class="hero">
+            <p class="eyebrow">REGISTRATION SUCCESSFUL</p>
+            <h1>Welcome to Airport GateZero!</h1>
+            <p class="lead">
+                You now have access to the airport network.
+                Your next CTF mission is hidden inside this image.
+            </p>
+
+            <div class="airport-image">
+                <img src="/images/airport.jpg" alt="Airport GateZero - CTF Mission 2">
+            </div>
+
+            <p class="mission-hint">MISSION 02 — IMAGE INVESTIGATION</p>
+            <p class="mission-description">
+                Something is hidden in this airport image.
+                Investigate it carefully to discover your next clue.
+            </p>
+        </main>
+    </div>
+</body>
+
+</html>
