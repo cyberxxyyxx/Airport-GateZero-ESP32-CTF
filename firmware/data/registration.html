@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- CTF04 clue: /ESP32_CTF_wordlists.txt. Think you can crack it?
+You have 9,000 passwords to try. No shortcuts. No hints. Try them manually... or figure it out yourself. :)-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Registration Portal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header><a class="brand" href="/">✈ AIRPORT <span>GateZero</span></a><span class="tag">STAFF ACCESS</span>
+    </header>
+    <main class="narrow">
+        <p class="eyebrow">CTF 4 · RESTRICTED PORTAL</p>
+        <h1>Airport Registration Portal</h1>
+        <p class="lead">Authorized airport personnel only. Authenticate to continue.</p>
+        <section class="panel">
+            <form method="post" action="/registration"><label>Username<input name="username" value="airport.admin"
+                        required></label><label>Password<input name="password" type="password"
+                        required></label><button>AUTHENTICATE</button></form>
+            <p class="fine">Local CTF account · Training environment only.</p>
+            <p class="fine">F12 is my favorite key</p>
+        </section>
+    </main>
+    <footer>AIRPORT GATEZERO · PERSONNEL SYSTEM</footer>
+</body>
+
+</html># Find the wordlist and use it only against this offline training portal.
