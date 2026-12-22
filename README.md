@@ -14,8 +14,38 @@ The platform hosts its own wireless network and web interface, allowing particip
 
 No internet connection, cloud infrastructure or external hosting is required during normal operation.
 
-<mark>**your first CTF - the SSID is your password / decode the SSID (base64)**</mark>
+## Download – Airport GateZero v0.1.0-beta
 
+Get the latest beta release of Airport GateZero.
+
+### Download Files
+
+- [**Download Firmware (.ino)**](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/Airport_Cyber_GateZero_beta.ino)
+- [**Download LittleFS Files (data.zip)**](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/data.zip)
+
+### Installation
+
+1. Download the firmware and `data.zip`.
+2. Extract `data.zip` into the Arduino sketch folder.
+3. Make sure the `data` directory is located next to the `.ino` file.
+4. Open the firmware project in Arduino IDE.
+5. Select the appropriate ESP32 board and COM port.
+6. Upload the LittleFS filesystem using your installed LittleFS uploader.
+7. Upload the firmware to your ESP32.
+
+<mark>**8. your first CTF - the SSID is your password / decode the SSID (base64)**</mark>
+
+<mark>**9. access http://192.168.4.1/index.html**</mark>
+
+### Transparency & Open Source
+
+Transparency is an important part of Airport GateZero.
+
+We believe users should be able to inspect the code, understand how the platform works, and review its implementation before running it.
+
+- [**Browse Firmware Source Code**](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/tree/main/firmware)
+
+**No blind trust. Inspect the code. Understand what you run.**
 ---
 
 ## Project Overview
