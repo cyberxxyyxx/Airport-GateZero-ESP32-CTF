@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ro">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Airport GateZero Admin Database Manager</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --admin-sidebar: #14283d;
+      --admin-accent: #38c7c5;
+      --admin-ink: #17212b;
+      --admin-muted: #526170;
+      --admin-border: #d8e0e8;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #e9eef3;
+      color: var(--admin-ink);
+    }
+
+    .admin-layout {
+      display: flex;
+      flex: 1;
+      min-height: 100vh
+    }
+
+    .admin-sidebar {
+      width: 245px;
+      min-width: 245px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 18px 22px;
+      background: var(--admin-sidebar);
+      border-right: 1px solid rgba(130, 190, 210, .18);
+    }
+
+    .admin-brand {
+      display: block;
+      margin: 0 0 42px;
+      color: #f4f7f8;
+      text-decoration: none;
+      font-size: .98rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      line-height: 1.55
+    }
+
+    .admin-brand span {
+      color: var(--admin-accent)
+    }
+
+    .sidebar-label {
+      margin: 0 0 12px 10px;
+      color: #91a9ba;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .14em
+    }
+
+    .admin-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .admin-nav a {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 12px;
+      border-left: 3px solid var(--admin-accent);
+      background: rgba(56, 199, 197, .14);
+      color: #fff;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700
+    }
+
+    .admin-nav a:hover {
+      background: rgba(56, 199, 197, .23)
+    }
+
+    .admin-nav a.nav-disabled {
+      border-left-color: transparent;
+      background: rgba(255, 255, 255, .045);
+      color: #91a9ba;
+      cursor: default;
+      pointer-events: none;
+      font-weight: 700
+    }
+
+    .sidebar-status {
+      margin-top: auto;
+      padding: 14px 10px 0;
+      border-top: 1px solid rgba(130, 190, 210, .2);
+      color: #b5c5cf;
+      font-size: .72rem;
+      letter-spacing: .06em
+    }
+
+    .admin-content {
+      flex: 1;
+      min-width: 0;
+      width: calc(100% - 245px);
+      padding: 34px clamp(20px, 3vw, 48px) 28px
+    }
+
+    .admin-content>main {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto
+    }
+
+    .admin-content h1 {
+      color: #17212b;
+      margin: 10px 0 22px
+    }
+
+    .admin-content .eyebrow {
+      color: #526170
+    }
+
+    .panel {
+      width: 100%;
+      max-width: none;
+      background: #fff !important;
+      color: #17212b !important;
+      border: 1px solid var(--admin-border) !important;
+      border-radius: 10px !important;
+      padding: 26px 30px !important;
+      margin: 18px 0 24px !important;
+      box-shadow: 0 5px 18px rgba(20, 40, 61, .07)
+    }
+
+    .panel h2,
+    .panel h3 {
+      color: #111820 !important
+    }
+
+    .panel p,
+    .panel li,
+    .panel strong {
+      color: #263442
+    }
+
+    .panel .muted {
+      color: var(--admin-muted) !important
+    }
+
+    .panel code {
+      color: #111820;
+      background: #edf2f6;
+      padding: 2px 5px;
+      border-radius: 4px
+    }
+
+    .security-alert {
+      border-left: 7px solid #c43d45 !important;
+      padding: 30px 34px !important
+    }
+
+    .security-alert .incident-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 22px;
+      margin: 12px 0 22px;
+      color: #263442;
+      font-weight: 600
+    }
+
+    .security-alert .incident-meta span {
+      display: inline-block;
+      padding: 7px 10px;
+      background: #f0f3f6;
+      border: 1px solid #dce3eb;
+      border-radius: 5px
+    }
+
+    .security-alert h2 {
+      font-size: 1.35rem;
+      letter-spacing: .02em
+    }
+
+    .security-alert h3 {
+      margin-top: 22px
+    }
+
+    .security-alert .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding: 16px;
+      background: #f5f7f9;
+      border: 1px solid #e0e6ec;
+      border-radius: 6px
+    }
+
+    .security-alert .tabs>div {
+      color: #263442
+    }
+
+    .security-alert ol {
+      padding-left: 23px
+    }
+
+    .security-alert li {
+      padding: 5px 0;
+      line-height: 1.5
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .tabs button,
+    .actions button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer
+    }
+
+    .tabs button {
+      background: #e8eef5;
+      color: #17212b
+    }
+
+    .tabs button.active {
+      background: #163b62;
+      color: #fff
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      font: 13px monospace;
+      padding: 12px;
+      border: 1px solid #ccd5df;
+      border-radius: 6px;
+      color: #17212b;
+      background: #fff
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere
+    }
+
+    .danger {
+      background: #a62d36;
+      color: #fff
+    }
+
+    .primary {
+      background: #163b62;
+      color: #fff
+    }
+
+    .muted {
+      color: var(--admin-muted);
+      font-size: 13px
+    }
+
+    .admin-content .button {
+      display: inline-block
+    }
+
+    .admin-content footer {
+      max-width: 1500px;
+      margin: 24px auto 0;
+      color: #526170;
+      text-align: center
+    }
+
+    @media(max-width:760px) {
+      .admin-layout {
+        flex-direction: column
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 15px 18px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(130, 190, 210, .18)
+      }
+
+      .admin-brand {
+        margin: 0 0 12px
+      }
+
+      .sidebar-label {
+        display: none
+      }
+
+      .admin-nav a {
+        width: fit-content;
+        padding: 10px 14px
+      }
+
+      .sidebar-status {
+        display: none
+      }
+
+      .admin-content {
+        width: 100%;
+        padding: 22px 14px
+      }
+
+      .panel,
+      .security-alert {
+        padding: 20px !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/">✈ AEROPORT<br><span>AIRPORT GATEZERO</span></a>
+      <p class="sidebar-label">ADMIN MENU</p>
+      <nav class="admin-nav" aria-label="Admin menu">
+        <a href="/admin-dashboard.html"><span aria-hidden="true">▣</span> Security Alerts</a>
+        <a class="nav-disabled" href="#" aria-disabled="true" tabindex="-1">
+          <span aria-hidden="true">⌕</span> Passenger Search
+        </a>
+        <a class="nav-disabled" href="#" aria-disabled="true" tabindex="-1">
+          <span aria-hidden="true">⚙</span> Maintenance
+        </a>
+      </nav>
+      <div class="sidebar-status">● ADMIN SESSION</div>
+    </aside>
+    <div class="admin-content">
+      <main>
+        <section class="panel security-alert">
+          <h2>SECURITY ALERT · PASSENGER DATA ACCESS</h2>
+          <div class="incident-meta">
+            <span>INCIDENT ID: PASS-2026-001</span>
+            <span>Status: TRACKED IN LIVE TICKET QUEUE</span>
+            <span>Severity: HIGH</span>
+          </div>
+          <h3>Passenger reports unexpected passenger data</h3>
+          <p>Passenger John reported that some travel information displayed in his account may belong to another
+            passenger. Investigate the passenger API and verify object-level authorization. Use only the synthetic
+            records in this isolated CTF.</p>
+          <div class="tabs">
+            <div><strong>Passenger:</strong> Andrei Popescu</div>
+            <div><strong>Username:</strong> <code>john</code></div>
+            <div><strong>Email:</strong> <code>john@cyberdemo.ctf</code></div>
+            <div><strong>Passenger ID:</strong> <code>1001</code></div>
+            <div><strong>Password:</strong> <code>John2026!</code></div>
+            <div><strong>Flight:</strong> <code>HL102</code></div>
+          </div>
+          <h3>Investigation tasks</h3>
+          <ol>
+            <li>Open the Passenger Login page and authenticate with the demo account.</li>
+            <li>Verify the passenger profile and boarding manifest.</li>
+            <li>Inspect the Passenger API requests in browser DevTools or Burp Suite.</li>
+            <li>Check whether the API enforces authorization for each passenger ID.</li>
+            <li>Document any unauthorized access as a security finding.</li>
+          </ol>
+          <p><a class="button primary" href="/passenger/login">CHECK PASSENGER LOGIN</a></p>
+
+        </section>
+
+        <section class="panel" id="ctfResultsPanel">
+          <h2>CTF Participant Results</h2>
+          <p class="muted">Per-participant progress, accepted answers and ESP32 uptime at validation.</p>
+          <button type="button" onclick="loadCtfResults()">REFRESH CTF RESULTS</button>
+          <div id="ctfResults">
+            <p class="muted">Loading participant results...</p>
+          </div>
+        </section>
+        <section class="panel" id="incidentTicketPanel">
+          <h2>Incident Management · Live Ticket Queue</h2>
+          <p class="muted">Ticket status is stored by the ESP32 in LittleFS and updates after a validated CTF finding.
+          </p>
+          <button type="button" onclick="loadIncidentTickets()">REFRESH TICKETS</button>
+          <div id="ticketList">
+            <p class="muted">Loading incident tickets...</p>
+          </div>
+        </section>
+        <section class="panel">
+          <h3>Heartbeat Service</h3>
+          <p>UDP broadcast: 192.168.4.255:5001 · INTENDED_SERVER în payload: 10.77.13.250 · ERROR URL:
+            http://192.168.4.1/admin</p>
+        </section>
+        <form method="post" action="/admin/logout"><button class="secondary">LOG OUT</button></form>
+      </main>
+      <footer>AIRPORT GATEZERO · ADMIN CONSOLE</footer>
+    </div>
+  </div>
+
+  <script>
+    async function loadCtfResults() {
+      const box = document.getElementById('ctfResults');
+      try {
+        const response = await fetch('/api/admin/ctf/results', { cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || response.status);
+        box.replaceChildren();
+        const participants = data.participants || [];
+        if (!participants.length) { box.textContent = 'No participant results yet.'; return; }
+        participants.forEach(p => {
+          const section = document.createElement('section'); section.className = 'panel'; section.style.margin = '12px 0';
+          const heading = document.createElement('h3'); heading.textContent = p.email + ' · ' + p.completed + '/8 completed'; section.append(heading);
+          const rows = p.results || [];
+          if (!rows.length) { const empty = document.createElement('p'); empty.textContent = 'No validated missions.'; section.append(empty); }
+          rows.forEach(r => {
+            const line = document.createElement('p'); line.textContent = 'CTF ' + String(r.mission).padStart(2, '0') + ' | Answer: ' + r.answer + ' | ESP32 uptime: ' + r.completed_at_ms + ' ms'; section.append(line);
+          });
+          box.append(section);
+        });
+      } catch (e) { box.textContent = 'Unable to load CTF results: ' + e.message; }
+    }
+    async function loadIncidentTickets() {
+      const box = document.getElementById('ticketList');
+      try {
+        const response = await fetch('/api/admin/tickets', { credentials: 'same-origin' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || response.status);
+        box.replaceChildren();
+        (data.tickets || []).filter(t => t.status !== 'LOCKED').forEach(t => {
+          const card = document.createElement('article'); card.className = 'panel'; card.style.margin = '12px 0';
+          const title = document.createElement('h3'); title.textContent = t.id + ' · ' + t.title;
+          const status = document.createElement('p'); status.textContent = 'Status: ' + t.status + ' | Severity: ' + t.severity;
+          const passenger = document.createElement('p'); passenger.textContent = 'Passenger: ' + t.passenger;
+          const desc = document.createElement('p'); desc.textContent = t.description;
+          card.append(title, status, passenger, desc); box.append(card);
+        });
+        if (!box.children.length) box.textContent = 'No active tickets.';
+      } catch (e) { box.textContent = 'Unable to load tickets: ' + e.message; }
+    }
+    loadIncidentTickets();
+    loadCtfResults();
+  </script>
+</body>
+
+</html>
