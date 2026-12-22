@@ -7,6 +7,8 @@ Download the Airport GateZero ZIP package from GitHub Releases.
 - Extract the archive.
 - Open the `firmware` folder in Arduino IDE.
 - Keep the `data` folder inside the project directory.
+- 
+![Airport GateZero](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/images/1_image-1.PNG)
 
 ## 3. Upload LittleFS Files
 1. Open Arduino IDE.
