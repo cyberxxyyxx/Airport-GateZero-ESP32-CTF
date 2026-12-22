@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /registration
+
+# Airport GateZero CTF
+# Clue: investigate /registration
+# Password candidates: 9,000 entries - CTF3 find the file and gain access to /registration (CTF04)
+
