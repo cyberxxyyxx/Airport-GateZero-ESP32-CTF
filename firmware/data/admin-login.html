@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Login | Airport GateZero</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="/">✈ AIRPORT <span>CYBER AZA</span></a>
+    <span class="tag">IT ADMINISTRATION</span>
+  </header>
+  <main class="narrow">
+    <p class="eyebrow">CTF 6 · RESTRICTED ADMIN ACCESS</p>
+    <h1>Airport Administration</h1>
+    <p class="lead">Administrator authentication required.</p>
+    <section class="panel">
+      <form method="post" action="/admin/login">
+        <label>Email / Username
+          <input name="username" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">SIGN IN</button>
+      </form>
+      <p class="fine">CTF clue: inspect Registration Records and recover the administrator's plaintext password from its
+        SHA-256 hash. Enter the recovered password here — not the hash itself.</p>
+
+
+    </section>
+  </main>
+  <footer>AIRPORT GATEZERO · RESTRICTED ADMINISTRATION</footer>
+</body>
+
+</html>
