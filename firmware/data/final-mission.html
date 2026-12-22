@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CTF 10 · MFA Authentication · Airport GateZero</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: #eef3f7;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif
+    }
+
+    .panel {
+      width: min(100%, 560px);
+      background: #fff;
+      border: 1px solid #dce5ec;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 18px 50px #17324a16
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: .16em;
+      font-weight: 800;
+      color: #16866c
+    }
+
+    .panel h1 {
+      color: #17324a;
+      margin: 10px 0
+    }
+
+    .panel p {
+      color: #617487;
+      line-height: 1.6
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #28445b
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd8e2;
+      border-radius: 9px;
+      font-size: 15px;
+      background: #f8fafc;
+      color: #17324a
+    }
+
+    button.access {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 9px;
+      background: #173d5c;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .06em;
+      cursor: pointer
+    }
+
+    .hint {
+      font-size: 12px;
+      background: #f2f7fa;
+      padding: 12px;
+      border-radius: 9px;
+      margin-top: 16px
+    }
+
+    .error {
+      display: none;
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fff0f0;
+      color: #a32626;
+      font-size: 13px
+    }
+  </style>
+</head>
+
+<body>
+  <main class="panel">
+    <div class="kicker">AIRPORT GATEZERO · CTF 10</div>
+    <h1>MFA Authentication</h1>
+    <p>Inspect the Password field with Developer Tools. Your password is your MFA</p>
+
+    <form id="mfaForm" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" value="superadmin" autocomplete="off" readonly>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" value="hackingesp32ctf" autocomplete="off" required>
+
+      <label for="mfaPassword">MFA Password</label>
+      <input id="mfaPassword" name="mfaPassword" type="password" placeholder="Enter discovered MFA password"
+        autocomplete="off" required>
+
+      <p id="mfaError" class="error" role="alert">Incorrect MFA password. Please try again.</p>
+      <button class="access" type="submit">ACCESS – FINAL MISSION</button>
+    </form>
+
+    <p class="hint">Discover the password, enter it in the MFA Password field, then select ACCESS to continue to the
+      final mission.</p>
+    <p style="text-align:center;margin-bottom:0"><a href="/passenger/dashboard" style="color:#315d7c">Return to Mission
+        Control</a></p>
+  </main>
+  <script>
+    document.getElementById('mfaForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const entered = document.getElementById('mfaPassword').value;
+      const error = document.getElementById('mfaError');
+
+      if (entered === 'hackingesp32ctf') {
+        error.style.display = 'none';
+        window.location.href = '/final-mission-CTF';
+      } else {
+        error.style.display = 'block';
+        document.getElementById('mfaPassword').focus();
+      }
+    });
+  </script>
+</body>
+
+</html>
