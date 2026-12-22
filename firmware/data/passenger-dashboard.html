@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Passenger Portal | Airport GateZero</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .data-item{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);padding:13px;border-radius:9px}
+    .data-item small{display:block;opacity:.72;margin-bottom:5px}
+    .data-item strong{overflow-wrap:anywhere}
+    .manifest-json{white-space:pre-wrap;overflow-wrap:anywhere;background:#101d2b;color:#d9f3ff;padding:16px;border-radius:9px}
+    .status-line{margin-bottom:14px}
+    /* Passenger details first: two equal panels, followed by full-width payment panel */
+    main{width:min(1200px, calc(100% - 48px));max-width:1200px;margin-left:auto;margin-right:auto}
+    .panel{max-width:none;width:100%;box-sizing:border-box}
+    .booking-panel{display:block;width:100%;max-width:none;box-sizing:border-box;margin:22px 0 0;padding:26px 28px}
+    .booking-panel h2{margin-top:0;margin-bottom:10px}
+    .booking-panel>.lead{max-width:none;margin-bottom:20px}
+    .booking-panel>.data-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+    .booking-panel .data-item{min-height:84px;display:flex;flex-direction:column;justify-content:center}
+    .booking-panel #flightSummary{font-size:1.05rem;line-height:1.5}
+    .booking-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+    .booking-actions button{width:100%;min-height:48px;white-space:normal}
+    .dashboard-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+    .dashboard-columns>.panel{min-width:0;max-width:none;width:100%;box-sizing:border-box;margin:0;padding:24px}
+    .dashboard-columns .data-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .dashboard-columns .data-item{min-width:0;min-height:64px}
+    .dashboard-columns h2{margin-top:0}
+    @media (max-width: 900px){
+      main{width:min(100% - 32px, 760px)}
+      .dashboard-columns{grid-template-columns:1fr}
+    }
+    @media (max-width: 600px){
+      main{width:calc(100% - 24px)}
+      .booking-panel{padding:20px 16px}
+      .booking-panel>.data-grid,.dashboard-columns .data-grid{grid-template-columns:1fr}
+      .booking-actions{grid-template-columns:1fr}
+      .dashboard-columns>.panel{padding:20px 16px}
+    }
+    .demo-card-preview{margin:14px 0 18px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#142b49,#244f78);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+    .demo-card-top,.demo-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .demo-card-top strong{font-size:1.15rem;letter-spacing:1px}
+    .demo-card-top span,.demo-card-bottom span{font-size:.72rem;opacity:.8;letter-spacing:.8px}
+    .demo-card-number{margin:24px 0 20px;font-size:1.25rem;letter-spacing:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .demo-card-number strong{font-weight:700}
+    .demo-card-bottom{font-size:.8rem}
+    .demo-security-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:rgba(255,255,255,.045)}
+    .demo-security-row strong{letter-spacing:3px}
+    #paymentProgress{display:none;margin:14px 0;padding:14px;border-radius:10px;background:#102d49;color:#eaf7ff;border:1px solid rgba(80,190,230,.45)}
+    #paymentProgress.visible{display:block}
+    #paymentProgress[data-state="success"]{border-color:#32b982;background:rgba(30,150,100,.13)}
+    #paymentProgress[data-state="error"]{border-color:#df7777;background:rgba(180,50,50,.12)}
+    .payment-spinner{display:inline-block;width:14px;height:14px;margin-right:9px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;vertical-align:-2px;animation:paymentSpin .8s linear infinite}
+    @keyframes paymentSpin{to{transform:rotate(360deg)}}
+    #paymentDialog form button:disabled{opacity:.6;cursor:wait}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">✈ AIRPORT <span>CYBER AZA</span></a>
+  <button id="logoutBtn" type="button">LOG OUT</button>
+</header>
+<main>
+  <p class="eyebrow">PASSENGER AREA</p>
+  <h1>Passenger Portal</h1>
+  <p class="lead">Passenger identity, travel information and boarding manifest.</p>
+
+
+
+  <div class="dashboard-columns">
+    <section class="panel">
+      <h2>Passenger Information</h2>
+      <p id="accountStatus" class="status-line">Loading passenger information...</p>
+      <div id="profileGrid" class="data-grid"></div>
+    </section>
+
+    <section class="panel manifest-panel">
+      <h2>Boarding Manifest</h2>
+      <p id="manifestStatus" class="status-line">Loading your boarding manifest...</p>
+      <div id="manifestGrid" class="data-grid"></div>
+    </section>
+  </div>
+  <section class="panel booking-panel" id="bookingPanel">
+    <h2>Flight Search &amp; Payment</h2>
+    <p class="lead">Search fictional airport routes and submit a simulated payment. For the isolated CTF lab, the HTTP request contains a fixed synthetic trace identifier for Wireshark analysis. It is not a real or usable payment-card number.</p>
+    <div class="data-grid">
+      <div class="data-item"><small>From</small><select id="flightSelect" style="width:100%;padding:12px;border-radius:8px"></select></div>
+      <div class="data-item"><small>Selected flight</small><strong id="flightSummary">Loading flights...</strong></div>
+    </div>
+    <div class="booking-actions">
+      <button id="searchFlightsBtn" type="button" disabled>SEARCH FLIGHTS</button>
+      <button id="paymentMethodBtn" type="button" class="secondary" disabled>VIEW SAVED PAYMENT METHOD</button>
+      <button id="openPaymentBtn" type="button" disabled>BOOK &amp; PAY (DEMO)</button>
+    </div>
+    <p id="paymentMethodStatus" class="status-line" role="status"></p>
+  </section>
+
+  <dialog id="paymentDialog" style="max-width:460px;width:calc(100% - 32px);border:0;border-radius:14px;padding:24px">
+    <form id="paymentForm" method="dialog">
+      <h2>Airport GateZero Demo Payment</h2>
+      <p id="paymentFlightSummary"></p>
+      <label>Cardholder name<input id="cardholder" required maxlength="60" value="John Passenger"></label>
+      <label>Card brand<select id="cardBrand"><option>VISA</option><option>MASTERCARD</option></select></label>
+      <div class="demo-card-preview" aria-label="Masked demo Visa card">
+        <div class="demo-card-top"><strong id="demoCardBrandLabel">VISA</strong><span>DEMO CARD</span></div>
+        <div class="demo-card-number" aria-live="polite">•••• •••• •••• <strong id="cardVisibleLast4">••••</strong></div>
+        <div class="demo-card-bottom"><span id="cardVisibleHolder">ANDREI POPESCU</span><span>AIRPORT GATEZERO</span></div>
+      </div>
+      <div class="demo-security-row"><span>Security code (CVV)</span><strong aria-label="CVV hidden">•••</strong></div>
+      <input id="cardLast4" type="hidden">
+      <div id="paymentProgress" role="status" aria-live="polite"></div>
+      <p class="muted">Demo only. No CVV is collected, stored or transmitted. The displayed card identifier is synthetic and is not accepted for real payments.</p>
+      <div style="display:flex;gap:10px"><button id="submitPaymentBtn" type="submit">CONFIRM DEMO PAYMENT</button><button id="closePaymentBtn" type="button" class="secondary">CANCEL</button></div>
+    </form>
+  </dialog>
+</main>
+<footer>AIRPORT GATEZERO · PASSENGER PORTAL</footer>
+<script>
+function addDataItem(container, label, value) {
+  const item = document.createElement('div');
+  item.className = 'data-item';
+  const small = document.createElement('small');
+  small.textContent = label;
+  const strong = document.createElement('strong');
+  strong.textContent = value === undefined || value === null || value === '' ? 'Not available' : String(value);
+  item.append(small, strong);
+  container.appendChild(item);
+}
+
+async function loadPassengerPortal() {
+  const accountStatus = document.getElementById('accountStatus');
+  const profileGrid = document.getElementById('profileGrid');
+  const manifestStatus = document.getElementById('manifestStatus');
+  const manifestGrid = document.getElementById('manifestGrid');
+  profileGrid.replaceChildren();
+  manifestGrid.replaceChildren();
+
+  try {
+    const profileResponse = await fetch('/api/passenger/me', {credentials:'same-origin'});
+    const profileResult = await profileResponse.json();
+    if (!profileResponse.ok || !profileResult.ok || !profileResult.passenger) {
+      window.location.replace('/passenger/login');
+      return;
+    }
+
+    const p = profileResult.passenger;
+    currentPassenger = p;
+    document.getElementById('searchFlightsBtn').disabled = false;
+    document.getElementById('paymentMethodBtn').disabled = false;
+    document.getElementById('openPaymentBtn').disabled = false;
+    accountStatus.textContent = 'Passenger identified: ' + p.name;
+    addDataItem(profileGrid, 'Full name', p.name);
+    addDataItem(profileGrid, 'Username', p.username);
+    addDataItem(profileGrid, 'Email address', p.email);
+    addDataItem(profileGrid, 'Passenger ID', p.id);
+    addDataItem(profileGrid, 'Date of birth', p.date_of_birth);
+    addDataItem(profileGrid, 'Nationality', p.nationality);
+    addDataItem(profileGrid, 'Residence', p.residence);
+    addDataItem(profileGrid, 'Passport reference', p.passport_ref);
+    addDataItem(profileGrid, 'Flight number', p.flight);
+    await loadFlights();
+
+    const manifestLookupId = (p.name === 'Camille Laurent' && Number(p.id) === 1003) ? 9143 : p.id;
+    const manifestResponse = await fetch('/api/manifest?id=' + encodeURIComponent(manifestLookupId), {credentials:'same-origin'});
+    const manifest = await manifestResponse.json();
+    if (!manifestResponse.ok) {
+      manifestStatus.textContent = 'Manifest unavailable: ' + (manifest.error || manifestResponse.status);
+      return;
+    }
+
+    manifestStatus.textContent = 'Boarding information for Passenger ID ' + p.id;
+    addDataItem(manifestGrid, 'Passenger name', manifest.name);
+    addDataItem(manifestGrid, 'Passenger ID', manifest.passenger_id);
+    addDataItem(manifestGrid, 'Flight', manifest.flight);
+    addDataItem(manifestGrid, 'Destination', manifest.destination);
+    addDataItem(manifestGrid, 'Seat', manifest.seat);
+    addDataItem(manifestGrid, 'Boarding group', manifest.boarding_group);
+    addDataItem(manifestGrid, 'Gate', manifest.gate);
+    addDataItem(manifestGrid, 'Status', manifest.status);
+  } catch (error) {
+    accountStatus.textContent = 'Unable to load passenger information: ' + error.message;
+    manifestStatus.textContent = 'Unable to load boarding manifest.';
+  }
+}
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  try {
+    await fetch('/api/passenger/logout', {method:'POST', credentials:'same-origin'});
+  } finally {
+    window.location.replace('/passenger/login');
+  }
+});
+loadPassengerPortal();
+
+let currentPassenger = null;
+let currentDemoCardNumber = '';
+let availableFlights = [];
+function selectedFlight() { return availableFlights.find(f => f.flight_id === document.getElementById('flightSelect').value); }
+
+// Fixed 16-digit synthetic trace identifier for CTF08.
+// It deliberately fails the Luhn checksum and is NOT a usable payment-card number.
+// It is included only in the local HTTP demo request so Wireshark can inspect it.
+function generateDemoCardNumber() {
+  return '4242424242424243';
+}
+async function loadFlights() {
+  const response = await fetch('/api/flights');
+  const data = await response.json();
+  availableFlights = data.flights || [];
+  const select = document.getElementById('flightSelect');
+  select.replaceChildren();
+  availableFlights.forEach(f => { const o=document.createElement('option'); o.value=f.flight_id; o.textContent=`${f.flight_id} · ${f.origin || 'Airport'} → ${f.destination} · €${Number(f.price_eur||0).toFixed(2)}`; select.append(o); });
+  updateFlightSummary();
+}
+function updateFlightSummary() { const f=selectedFlight(); document.getElementById('flightSummary').textContent=f ? `${f.origin} → ${f.destination} · ${f.departure} · €${Number(f.price_eur).toFixed(2)}` : 'No flights available'; }
+document.getElementById('flightSelect').addEventListener('change', updateFlightSummary);
+document.getElementById('searchFlightsBtn').addEventListener('click', async()=>{try{await loadFlights();document.getElementById('paymentMethodStatus').textContent='Available demo flights loaded.';}catch(e){document.getElementById('paymentMethodStatus').textContent='Flight search failed: '+e.message;}});
+document.getElementById('paymentMethodBtn').addEventListener('click', async()=>{
+  const status=document.getElementById('paymentMethodStatus'); status.textContent='Checking saved payment method...';
+  try { const r=await fetch('/api/payment/methods?id='+encodeURIComponent(currentPassenger.id),{credentials:'same-origin'}); const d=await r.json();
+    status.textContent=d.payment_method ? `${d.payment_method.brand} •••• ${d.payment_method.last4} · ${d.payment_method.cardholder} · ${d.payment_method.status}` : (d.message || 'No saved payment method.');
+  } catch(e){status.textContent='Payment method lookup failed: '+e.message;}
+});
+document.getElementById('openPaymentBtn').addEventListener('click',()=>{
+  const f=selectedFlight(); if(!f){alert('Select a flight first.');return;}
+  document.getElementById('paymentFlightSummary').textContent=`${f.flight_id} · ${f.origin} → ${f.destination} · €${Number(f.price_eur).toFixed(2)}`;
+  document.getElementById('cardholder').value=currentPassenger.name.toUpperCase();
+  const demoNumber=generateDemoCardNumber();
+  const last4=demoNumber.slice(-4);
+  // Keep the synthetic identifier in JavaScript memory only, not in a DOM field.
+  currentDemoCardNumber = demoNumber;
+  document.getElementById('cardLast4').value=last4;
+  const progress=document.getElementById('paymentProgress');
+  progress.className=''; progress.removeAttribute('data-state'); progress.textContent='';
+  document.getElementById('cardVisibleLast4').textContent=last4;
+  document.getElementById('cardVisibleHolder').textContent=currentPassenger.name.toUpperCase();
+  document.getElementById('demoCardBrandLabel').textContent=document.getElementById('cardBrand').value+' · DEMO';
+  document.getElementById('paymentDialog').showModal();
+});
+document.getElementById('cardBrand').addEventListener('change',()=>{document.getElementById('demoCardBrandLabel').textContent=document.getElementById('cardBrand').value+' · DEMO';});
+document.getElementById('closePaymentBtn').addEventListener('click',()=>document.getElementById('paymentDialog').close());
+document.getElementById('paymentForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=selectedFlight();
+  if(!f || !currentPassenger) return;
+  const submit=document.getElementById('submitPaymentBtn');
+  const cancel=document.getElementById('closePaymentBtn');
+  const progress=document.getElementById('paymentProgress');
+  const payload={passenger_id:currentPassenger.id,flight_id:f.flight_id,cardholder:document.getElementById('cardholder').value,card_brand:document.getElementById('cardBrand').value,card_last4:document.getElementById('cardLast4').value,card_demo_number:currentDemoCardNumber,transaction_type:'AZA_DEMO'};
+  submit.disabled=true; cancel.disabled=true;
+  progress.className='visible'; progress.dataset.state='processing';
+  progress.innerHTML='<span class="payment-spinner" aria-hidden="true"></span><strong>PAYMENT IN PROCESS</strong><br><span>Contacting Airport GateZero demo processor. Please wait…</span>';
+  try {
+    const r=await fetch('/api/payment/process',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    const approved=r.ok && (d.ok===true || d.payment_status==='PAYMENT_COMPLETED');
+    progress.dataset.state=approved?'success':'error';
+    progress.textContent=approved
+      ? 'PAYMENT CONFIRMED · Your booking is complete. This window will close automatically in 5 seconds.'
+      : 'PAYMENT NOT COMPLETED · '+(d.message || d.error || ('HTTP '+r.status));
+    currentDemoCardNumber='';
+    if(approved){
+      // Keep the confirmation visible for five seconds, then close the payment dialog.
+      submit.disabled=true;
+      cancel.disabled=true;
+      window.setTimeout(()=>{
+        const dialog=document.getElementById('paymentDialog');
+        if(dialog.open) dialog.close();
+        progress.className='';
+        progress.removeAttribute('data-state');
+        progress.textContent='';
+      },5000);
+    } else {
+      submit.disabled=false;
+      cancel.disabled=false;
+    }
+  } catch(err){
+    progress.dataset.state='error'; progress.textContent='PAYMENT STATUS UNKNOWN · '+err.message;
+    submit.disabled=false;
+    cancel.disabled=false;
+  }
+});
+
+</script>
+</body>
+</html>
