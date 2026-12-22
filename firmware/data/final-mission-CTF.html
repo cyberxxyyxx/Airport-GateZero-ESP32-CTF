@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTF 11 | The Final Handshake</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263c55;--text:#eaf2fb;--muted:#a9bbce;--cyan:#49d6d0;--blue:#6ca8ff;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#153553 0,transparent 42%),linear-gradient(145deg,#07111f,#0b1727 55%,#101d30);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;padding:32px 16px}
+.wrap{width:min(100%,980px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.brand{font-size:12px;letter-spacing:.18em;font-weight:900;color:var(--cyan)}.tag{border:1px solid #376078;border-radius:999px;padding:7px 12px;color:#b9d8e9;font-size:12px}
+.hero,.card{background:linear-gradient(145deg,#12243a,#0d1a2b);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0005}.hero{padding:clamp(22px,5vw,42px);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #49d6d022;border-radius:50%;right:-80px;top:-100px;box-shadow:0 0 0 28px #49d6d00b,0 0 0 58px #49d6d008;pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.2em}h1{font-size:clamp(32px,6vw,54px);line-height:1.04;margin:13px 0 12px;letter-spacing:-.04em}.lead{max-width:720px;color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.ssid{margin-top:24px;padding:16px 18px;border:1px solid #2d6672;background:#0b2835;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ssid small{display:block;color:#9bb8c9;font-size:11px;letter-spacing:.12em;font-weight:800}.ssid strong{display:block;color:#8ff4e7;font-size:clamp(17px,3vw,23px);margin-top:5px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.card{padding:22px}.card h2{font-size:17px;margin:0 0 12px}.card p,.card li{color:var(--muted);line-height:1.65;font-size:14px}.card ul,.card ol{padding-left:20px;margin:8px 0 0}.card li{padding:3px 0}.wide{grid-column:1/-1}.pill{display:inline-block;font-size:11px;font-weight:800;color:#9eece5;background:#12343b;border:1px solid #28616a;border-radius:999px;padding:5px 9px;margin-bottom:10px}
+.steps{counter-reset:step;list-style:none;padding:0!important}.steps li{counter-increment:step;position:relative;padding:0 0 13px 38px!important}.steps li:before{content:counter(step);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#183c50;border:1px solid #347a83;color:#9df2e8;font-weight:900;font-size:12px}
+code{font-family:Consolas,monospace;color:#b9e8ff;background:#091522;border:1px solid #263d54;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}.note{border-left:3px solid var(--amber);background:#30281766;padding:12px 14px;border-radius:0 9px 9px 0;color:#e8d5ae;font-size:13px;line-height:1.6;margin-top:12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border:0;border-radius:10px;padding:13px 18px;font-weight:900;cursor:pointer}.primary{background:linear-gradient(90deg,#1c9e9a,#38c9bc);color:#06202a}.secondary{background:#1b3048;border:1px solid #38516b;color:#d9e8f7}button:disabled{opacity:.6;cursor:wait}#msg{min-height:24px;margin-top:14px;color:#a8e9df;font-size:14px;line-height:1.5}.footer{text-align:center;color:#71869b;font-size:12px;padding:22px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">AIRPORT GATEZERO · CYBER RANGE</div><div class="tag">AUTHORIZED LAB ONLY · CTF 11 / FINAL STAGE</div></div>
+  <section class="hero">
+    <div class="eyebrow">MISSION BRIEFING / WIRELESS SECURITY</div>
+    <h1>The Final<br>Handshake</h1>
+    <p class="lead">In this final challenge, the ESP32-S3 switches from the original training network to a dedicated WPA2 test access point. Your task is to reconnect, capture the WPA2 four-way handshake with a Wi-Fi adapter that supports monitor mode, and test the capture against the supplied CTF wordlist.</p>
+    <div class="ssid">
+      <div><small>FINAL STAGE ACCESS POINT · SSID</small><strong>ESP32-CTF-Airport-GateZero</strong></div>
+      <span class="tag">WPA2 · LAB NETWORK</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="start" type="button">START FINAL MISSION</button>
+      <a class="btn secondary" href="https://codex-inline-visualization-1a7b1fe56e3d74bc.web-sandbox.oaiusercontent.com/final_ctf_wordlist.txt" target="_blank" rel="noopener">OPEN WORDLIST</a>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+</main>
+<script>
+document.getElementById('start').addEventListener('click',async()=>{
+  if(!confirm('Start CTF 11? The current GateZero Wi-Fi connection will be disconnected while the ESP32 switches to the final access point.')) return;
+  const button=document.getElementById('start');
+  const message=document.getElementById('msg');
+  button.disabled=true;
+  message.textContent='Sending final-stage request to the ESP32…';
+  try{
+    const response=await fetch('/api/ctf/final-start',{method:'POST'});
+    let data={};
+    try{data=await response.json();}catch(_){}
+    if(!response.ok){
+      message.textContent=data.message||('The ESP32 rejected the request (HTTP '+response.status+'). Check registration and mission progress.');
+      button.disabled=false;
+      return;
+    }
+    message.textContent=data.message||'Request accepted. The ESP32 should now restart. Wait for the new SSID, then reconnect.';
+  }catch(error){
+    message.textContent='The connection was interrupted. The ESP32 may be restarting. Wait for ESP32-CTF-Airport-GateZero and reconnect.';
+  }
+});
+</script>
+</body>
+</html>
