@@ -1,0 +1,13 @@
+AIRPORT GATEZERO - EVENT LOG
+CLASSIFICATION: SYNTHETIC CTF TRAINING DATA ONLY
+CASE: AZA-PAY-1001
+
+[2026-12-15 14:02:11] PASSENGER_LOGIN username=john passenger_id=1001 status=SUCCESS
+[2026-12-15 14:03:04] FLIGHT_SEARCH passenger_id=1001 origin=Bucharest_OTP destination=London_LHR
+[2026-12-15 14:03:19] FLIGHT_SELECTED passenger_id=1001 flight_id=HL404 destination=London_LHR amount_eur=279.00
+[2026-12-15 14:03:42] BOOKING_CREATED passenger_id=1001 booking_status=PENDING flight_id=HL404
+[2026-12-15 14:04:02] SAVED_PAYMENT_METHOD passenger_id=1001 brand=VISA_DEMO cardholder=JOHN_PASSENGER masked_pan=****_****_****_4243 status=ACTIVE
+[2026-12-15 14:04:15] PAYMENT_CAPTURE_REQUIRED passenger_id=1001 endpoint=POST_/api/payment/process content_type=application/json
+[2026-12-15 14:04:16] SOC_NOTE: Capture the local HTTP demo payment request in Wireshark and inspect the JSON field named card_demo_number. The 16-digit value is synthetic, intentionally not a valid payment card, and is transmitted only inside this offline CTF.
+
+NEXT STEP: Log in to Passenger Portal as john, select flight HL404 (Bucharest to London), open the demo payment dialog and submit the booking. In Wireshark inspect the POST /api/payment/process request and recover card_demo_number. Do not use real payment-card data.
