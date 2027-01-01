@@ -22,6 +22,8 @@ Get the latest beta release of Airport GateZero.
 
 [⬇️ Download Airport GateZero (.ZIP)](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/Airport_Cyber_GateZero_beta.zip)
 
+**[Inspect the source code](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/tree/main/firmware)**
+
 ### Installation
 
 1. Download the .zip file`.
