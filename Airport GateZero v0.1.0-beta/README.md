@@ -4,8 +4,8 @@ Airport GateZero is a hardware-based Capture The Flag (CTF) training platform bu
 
 ## Download – v0.1.0-beta
 
-- **[Download firmware (.ino)](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/Airport_Cyber_GateZero_beta.ino)**
-- **[Download LittleFS files (data.zip)](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/data.zip)**
+- **[Download Airport GateZero (.ZIP)](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/Airport_Cyber_GateZero_beta.zip)**
+
 - **[Browse the complete v0.1.0-beta folder](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/tree/main/Airport%20GateZero%20v0.1.0-beta)**
 
 ## Download & Installation
