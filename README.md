@@ -20,13 +20,12 @@ Get the latest beta release of Airport GateZero.
 
 ### Download Files
 
-- [**Download Firmware (.ino)**](https://raw.githubusercontent.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/main/Airport%20GateZero%20v0.1.0-beta/Airport_Cyber_GateZero_beta.ino)
-- [**Download LittleFS Files (data.zip)**](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/data.zip)
+[⬇️ Download Airport GateZero (.ZIP)](https://github.com/cyberxxyyxx/Airport-GateZero-ESP32-CTF/raw/refs/heads/main/Airport%20GateZero%20v0.1.0-beta/Airport_Cyber_GateZero_beta.zip)
 
 ### Installation
 
-1. Download the firmware and `data.zip`.
-2. Extract `data.zip` into the Arduino sketch folder.
+1. Download the .zip file`.
+2. Extract `Airport_Cyber_GateZero_beta.zip` into the Arduino sketch folder.
 3. Make sure the `data` directory is located next to the `.ino` file.
 4. Open the firmware project in Arduino IDE.
 5. Select the appropriate ESP32 board and COM port.
