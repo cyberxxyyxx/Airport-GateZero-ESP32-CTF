@@ -1,3 +1,54 @@
+/*
+===============================================================================
+
+                         AIRPORT GATEZERO
+                    ESP32 OFFLINE CTF PLATFORM
+
+===============================================================================
+
+Project      : Airport GateZero
+Category     : Cybersecurity / Capture The Flag (CTF)
+Platform     : ESP32
+Environment  : Fully Offline
+Interface    : Local Web Interface / Captive Portal
+Filesystem   : LittleFS
+Development  : Arduino IDE
+
+-------------------------------------------------------------------------------
+
+PROJECT OVERVIEW
+
+Airport GateZero is a hardware-based Capture The Flag platform
+designed for cybersecurity enthusiasts, pentesters and security learners.
+
+The project simulates an airport Wi-Fi environment where participants
+explore web applications, investigate hidden resources and complete
+hands-on cybersecurity challenges.
+
+FEATURES
+
+- Standalone ESP32 Wi-Fi Access Point
+- Local captive portal and web interface
+- Passenger registration and authentication
+- Admin dashboard
+- Interactive CTF missions
+- LittleFS-based local storage
+- Simulated security scenarios and API challenges
+- Offline operation without cloud services
+
+-------------------------------------------------------------------------------
+
+IMPORTANT
+
+This project is intended for educational purposes and authorized
+cybersecurity testing only.
+
+Use only on devices and networks you own or have permission to test.
+
+                  LEARN. EXPLORE. HACK ETHICALLY.
+
+===============================================================================
+*/
 #include <WiFi.h>
 #include <WebServer.h>
 #include <DNSServer.h>
@@ -238,6 +289,54 @@ String makeSessionToken() {
   return token;
 }
 
+// Passenger sessions must survive the ESP32 reboot used when the final
+// Wi-Fi access point is started. Keep the existing random cookie token and
+// passenger email in NVS; the browser sends the same cookie after reconnecting.
+void savePassengerSessionSlot(uint8_t slot) {
+  if (slot >= MAX_PASSENGER_SESSIONS) return;
+
+  Preferences sessionPrefs;
+  if (!sessionPrefs.begin("pass-sessions", false)) return;
+
+  String tokenKey = "t" + String(slot);
+  String emailKey = "e" + String(slot);
+  sessionPrefs.putString(tokenKey.c_str(),
+                         passengerSessions[slot].active ? passengerSessions[slot].token : "");
+  sessionPrefs.putString(emailKey.c_str(),
+                         passengerSessions[slot].active ? passengerSessions[slot].email : "");
+  sessionPrefs.end();
+}
+
+void loadPassengerSessions() {
+  Preferences sessionPrefs;
+  if (!sessionPrefs.begin("pass-sessions", true)) {
+    Serial.println("[Passenger] Could not open persistent session storage.");
+    return;
+  }
+
+  for (uint8_t i = 0; i < MAX_PASSENGER_SESSIONS; i++) {
+    String tokenKey = "t" + String(i);
+    String emailKey = "e" + String(i);
+    String token = sessionPrefs.getString(tokenKey.c_str(), "");
+    String email = sessionPrefs.getString(emailKey.c_str(), "");
+
+    if (token.length() > 0 && email.length() > 0) {
+      passengerSessions[i].token = token;
+      passengerSessions[i].email = email;
+      passengerSessions[i].lastSeen = millis();
+      passengerSessions[i].active = true;
+    } else {
+      passengerSessions[i].token = "";
+      passengerSessions[i].email = "";
+      passengerSessions[i].lastSeen = 0;
+      passengerSessions[i].active = false;
+    }
+  }
+
+  sessionPrefs.end();
+  Serial.println("[Passenger] Persistent passenger sessions restored.");
+}
+
 int passengerSessionIndex() {
   String cookie = server.header("Cookie");
   int marker = cookie.indexOf("PH_SESSION=");
@@ -259,6 +358,7 @@ int passengerSessionIndex() {
         passengerSessions[i].active = false;
         passengerSessions[i].token = "";
         passengerSessions[i].email = "";
+        savePassengerSessionSlot(i);
         return -1;
       }
       passengerSessions[i].lastSeen = now;
@@ -309,6 +409,7 @@ void createPassengerSession(const String& email) {
   passengerSessions[slot].email = email;
   passengerSessions[slot].lastSeen = millis();
   passengerSessions[slot].active = true;
+  savePassengerSessionSlot((uint8_t)slot);
 
   server.sendHeader(
     "Set-Cookie",
@@ -323,6 +424,7 @@ void clearPassengerSession() {
     passengerSessions[index].active = false;
     passengerSessions[index].token = "";
     passengerSessions[index].email = "";
+    savePassengerSessionSlot((uint8_t)index);
   }
   server.sendHeader(
     "Set-Cookie",
@@ -1461,6 +1563,10 @@ void setup() {
   finalMissionMode = ctfPreferences.getBool("final-ap", false);
   ctfPreferences.end();
 
+  // Restore passenger cookie sessions after reboot so the final SSID
+  // transition does not force participants to register again.
+  loadPassengerSessions();
+
   // Start the original AP on normal boot; GateZero only after CTF10 is triggered.
   WiFi.mode(WIFI_AP);
   WiFi.softAPConfig(apIP, apIP, apMask);
@@ -1682,7 +1788,8 @@ void setup() {
          path.endsWith(".jpg") ||
          path.endsWith(".jpeg") ||
          path.endsWith(".png") ||
-         path.endsWith(".log"))) {
+         path.endsWith(".log") ||
+         path.endsWith(".cap"))) {
       sendFile(path);
       return;
     }
